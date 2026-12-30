@@ -17,13 +17,13 @@
     "buy": "https://getmyagency.co.uk/shop/#buy"
   },
   "confirm": {
-    "subject": "Please confirm your free Blueprint samples",
-    "preheader": "One click and I'll send you the three samples.",
+    "subject": "Please confirm your email to get the free Demo Checklist",
+    "preheader": "One click and I'll send you the Demo Checklist and three samples.",
     "body": [
       "Hi {{first_name|there}},",
-      "Thanks for asking for the free Blueprint samples. Please confirm your email address and I'll send them over:",
-      "[BUTTON:Yes, send me the samples|{{confirm_url}}]",
-      "Once you've confirmed, I'll email you the samples, then four short emails over the next week or so about how I build demos and sell websites to local businesses.",
+      "Thanks for asking for the free Demo Checklist. Please confirm your email address and I'll send it over:",
+      "[BUTTON:Yes, send me the checklist|{{confirm_url}}]",
+      "Once you've confirmed, I'll email you the Demo Checklist and the Blueprint samples, then four short emails over the next week or so about how I build demos and sell websites to local businesses.",
       "If you didn't ask for this, just ignore this email and you won't hear from me."
     ],
     "design": {
@@ -31,7 +31,7 @@
       "headline": [
         "One quick click",
         {
-          "accent": "to get your samples."
+          "accent": "to get your checklist."
         }
       ],
       "blocks": [
@@ -52,13 +52,15 @@
     {
       "step": 1,
       "day": 0,
-      "subject": "Your free Blueprint samples",
-      "preheader": "Three pages from inside the £27 Blueprint.",
+      "subject": "Your free Demo Checklist and Blueprint samples",
+      "preheader": "Download the 20-point checklist and see three pages from inside the £27 Blueprint.",
       "body": [
         "Hi {{first_name|there}},",
         "Thanks for confirming. Here are your three free samples from inside the AI Website Agency Blueprint:",
         "[BUTTON:Read the free samples|https://getmyagency.co.uk/shop/#inside]",
         "They show three things I do in my own business: how I compare my £20 and £35 monthly plans, the checks I make on a demo before I show it to an owner, and how I priced a customer upgrade.",
+        "Here's your free 20-point Demo Checklist: what I check before a demo goes to an owner.",
+        "[BUTTON:Download the Demo Checklist (PDF)|https://getmyagency.co.uk/free/demo-checklist.pdf]",
         "A bit about me: I started GetMyWebsite in September 2026, building websites for UK trade businesses. I build 40 website demos a day with about an hour of my time.",
         "Over the next week or so I'll send you four short emails about how that works, what I've learned and what's in the full Blueprint.",
         "If you've got a question, just reply to this email.",
@@ -69,12 +71,12 @@
         "headline": [
           "Your free",
           {
-            "accent": "Blueprint samples."
+            "accent": "Demo Checklist."
           }
         ],
         "blocks": [
           {
-            "after": 3,
+            "after": 5,
             "type": "demo",
             "file": "demo-white-rose-repointing.jpg",
             "width": 1040,
@@ -84,7 +86,7 @@
             "href": "https://getmyagency.co.uk/shop/#inside"
           },
           {
-            "after": 4,
+            "after": 6,
             "type": "stats",
             "title": "How I work",
             "items": [
@@ -286,5 +288,5 @@
       }
     }
   ],
-  "footer_note": "You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below."
+  "footer_note": "You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below."
 }

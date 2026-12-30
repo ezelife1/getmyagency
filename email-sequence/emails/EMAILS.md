@@ -6,29 +6,29 @@ Timing: confirmation email straight after signup; email 1 straight after the con
 
 ## Confirmation email (double opt-in)
 
-**Subject:** Please confirm your free Blueprint samples  
-**Preview text:** One click and I'll send you the three samples.  
-**Headline:** One quick click to get your samples.
+**Subject:** Please confirm your email to get the free Demo Checklist  
+**Preview text:** One click and I'll send you the Demo Checklist and three samples.  
+**Headline:** One quick click to get your checklist.
 
 Hi {{first_name|there}},
 
-Thanks for asking for the free Blueprint samples. Please confirm your email address and I'll send them over:
+Thanks for asking for the free Demo Checklist. Please confirm your email address and I'll send it over:
 
-[Yes, send me the samples]({{confirm_url}})
+[Yes, send me the checklist]({{confirm_url}})
 
-Once you've confirmed, I'll email you the samples, then four short emails over the next week or so about how I build demos and sell websites to local businesses.
+Once you've confirmed, I'll email you the Demo Checklist and the Blueprint samples, then four short emails over the next week or so about how I build demos and sell websites to local businesses.
 
 If you didn't ask for this, just ignore this email and you won't hear from me.
 
-_You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
+_You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
 
 ---
 
 ## Email 1 (day 0)
 
-**Subject:** Your free Blueprint samples  
-**Preview text:** Three pages from inside the £27 Blueprint.  
-**Headline:** Your free Blueprint samples.
+**Subject:** Your free Demo Checklist and Blueprint samples  
+**Preview text:** Download the 20-point checklist and see three pages from inside the £27 Blueprint.  
+**Headline:** Your free Demo Checklist.
 
 Hi {{first_name|there}},
 
@@ -37,6 +37,10 @@ Thanks for confirming. Here are your three free samples from inside the AI Websi
 [Read the free samples](https://getmyagency.co.uk/shop/#inside)
 
 They show three things I do in my own business: how I compare my £20 and £35 monthly plans, the checks I make on a demo before I show it to an owner, and how I priced a customer upgrade.
+
+Here's your free 20-point Demo Checklist: what I check before a demo goes to an owner.
+
+[Download the Demo Checklist (PDF)](https://getmyagency.co.uk/free/demo-checklist.pdf)
 
 A bit about me: I started GetMyWebsite in September 2026, building websites for UK trade businesses. I build 40 website demos a day with about an hour of my time.
 
@@ -47,7 +51,7 @@ If you've got a question, just reply to this email.
 Kieran
 GetMyAgency
 
-_You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
+_You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
 
 ---
 
@@ -74,7 +78,7 @@ Next time: how things went between September and December.
 Kieran
 GetMyAgency
 
-_You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
+_You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
 
 ---
 
@@ -99,7 +103,7 @@ The £27 Blueprint walks through this: how I brief the AI, check the result, sho
 Kieran
 GetMyAgency
 
-_You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
+_You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
 
 ---
 
@@ -124,7 +128,7 @@ That's one of the eight parts of the Blueprint. The others cover finding prospec
 Kieran
 GetMyAgency
 
-_You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
+_You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
 
 ---
 
@@ -151,6 +155,6 @@ Thanks for reading. If you've got a question before you decide, just reply and a
 Kieran
 GetMyAgency
 
-_You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
+_You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
 
 ---

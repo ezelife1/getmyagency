@@ -18,7 +18,7 @@ const CONFIRM_TTL = 3 * DAY;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const CONSENT_TEXT =
-  "Yes, email me the free Blueprint samples and the short series of emails from GetMyAgency about the Blueprint. I can unsubscribe at any time using the link in any email.";
+  "Yes, email me the free Demo Checklist, the free Blueprint samples and the short series of emails from GetMyAgency about the Blueprint. I can unsubscribe at any time using the link in any email.";
 
 // ---------- helpers ----------
 const now = () => Math.floor(Date.now() / 1000);
@@ -69,10 +69,10 @@ function corsHeaders(req, env) {
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extra } });
 }
-function page(title, message, status = 200) {
+function page(title, message, status = 200, checklist = false) {
   const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)} | GetMyAgency</title>
-<style>body{margin:0;background:#0d0e10;color:#fff;font:17px/1.55 Arial,Helvetica,sans-serif}main{max-width:560px;margin:0 auto;padding:56px 22px}.brand{font-weight:bold;letter-spacing:1px;margin-bottom:28px}.brand span{color:#ffda17}h1{font-size:30px;line-height:1.15;margin:0 0 16px}a.btn{display:inline-block;margin-top:14px;background:#ffda17;color:#111;font-weight:bold;text-decoration:none;padding:13px 20px;border-radius:6px}p{color:#e6e4dc}</style></head>
-<body><main><div class="brand">GETMY<span>AGENCY</span></div><h1>${escapeHtml(title)}</h1><p>${message}</p><a class="btn" href="https://getmyagency.co.uk/shop/#inside">Read the free samples &rarr;</a></main></body></html>`;
+<style>body{margin:0;background:#0d0e10;color:#fff;font:17px/1.55 Arial,Helvetica,sans-serif}main{max-width:560px;margin:0 auto;padding:56px 22px}.brand{font-weight:bold;letter-spacing:1px;margin-bottom:28px}.brand span{color:#ffda17}h1{font-size:30px;line-height:1.15;margin:0 0 16px}a.btn{display:inline-block;margin-top:14px;background:#ffda17;color:#111;font-weight:bold;text-decoration:none;padding:13px 20px;border-radius:6px}p{color:#e6e4dc}a.btn.secondary{background:transparent;border:1px solid #ffda17;color:#ffda17}</style></head>
+<body><main><div class="brand">GETMY<span>AGENCY</span></div><h1>${escapeHtml(title)}</h1><p>${message}</p>${checklist ? '<a class="btn" href="https://getmyagency.co.uk/free/demo-checklist.pdf">Download the Demo Checklist (PDF) &rarr;</a><br><a class="btn secondary" href="https://getmyagency.co.uk/shop/#inside">Read the free samples &rarr;</a>' : '<a class="btn" href="https://getmyagency.co.uk/shop/#inside">Read the free samples &rarr;</a>'}</main></body></html>`;
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
@@ -200,7 +200,7 @@ async function confirm(req, env, url) {
   if (!/^[0-9a-f]{32}$/.test(id) || !token) return page("That link isn't valid", "Please use the link in your confirmation email, or sign up again from the shop page.", 400);
   const sub = await getSub(env, id);
   if (!sub) return page("That link isn't valid", "Please sign up again from the shop page.", 404);
-  if (["confirmed", "completed"].includes(sub.status)) return page("You're already confirmed", "Your free samples are ready to read.");
+  if (["confirmed", "completed"].includes(sub.status)) return page("You're already confirmed", "Download your free Demo Checklist below. The free samples are still available to read.", 200, true);
   if (sub.status === "unsubscribed") return page("You're unsubscribed", "This address has been removed from the list. Sign up again from the shop page if that was a mistake.", 410);
   const hash = await sha256(token);
   if (!sub.confirm_token_hash || !safeEqual(hash, sub.confirm_token_hash)) return page("That link isn't valid", "Please use the latest confirmation email, or sign up again from the shop page.", 400);
@@ -210,7 +210,7 @@ async function confirm(req, env, url) {
   await env.DB.prepare("UPDATE subscribers SET status = 'confirmed', confirmed_at = ?, confirm_token_hash = NULL, next_step = 1, next_send_at = ?, updated_at = ? WHERE id = ?").bind(t, t, t, id).run();
   await logEvent(env, id, "confirmed");
   await runDue(env, id);
-  return page("Thanks, you're confirmed", "Your free Blueprint samples are on their way to your inbox. You can also read them now.");
+  return page("Thanks, you're confirmed", "Your free Demo Checklist and Blueprint samples are on their way to your inbox. You can download the checklist now.", 200, true);
 }
 
 async function unsubscribe(env, url) {
