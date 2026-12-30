@@ -1,0 +1,27 @@
+# Separate worker for the GetMyAgency free-sample list. NOT deployed.
+# Do not reuse any getmycrm worker name, database or secret.
+name = "getmyagency-sample-list"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+SEND_MODE = "off"                 # off | test | live
+TEST_RECIPIENTS = "hello@getmyagency.co.uk"
+SEQUENCE_ENABLED = "true"
+PUBLIC_BASE_URL = "https://getmyagency-sample-list.example.workers.dev"
+ALLOWED_ORIGINS = "https://getmyagency.co.uk,https://www.getmyagency.co.uk"
+# FROM_EMAIL_OVERRIDE = "hello@outreach.getmywebsite.uk"   # only for a test before getmyagency.co.uk is verified in Bulko
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "getmyagency-sample-list"
+database_id = "REPLACE_AFTER_CREATE"
+
+# Secrets (set with `wrangler secret put`, never commit):
+#   BULKO_API_KEY          Bulko key used only by this worker
+#   TOKEN_SECRET           random string for unsubscribe tokens and IP hashing
+#   BULKO_WEBHOOK_SECRET   optional, whsec_... from a NEW Bulko webhook endpoint pointing at /webhooks/bulko
