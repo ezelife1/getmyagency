@@ -14,7 +14,7 @@ groups=[
   "Start from a finished master template, not from scratch.",
   "Check the single page has every section: header and logo, hero, about, services, gallery, reviews, areas covered, contact and footer.",
   "Give the hero a strong headline and a contact button.",
-  "Open each service page. Check the photos and business name match the trade.",
+  "Check each service and photo matches the trade and the business name is right.",
   "Check the photos and service wording before the owner sees the demo.",
  ]),
  ("Photos, reviews and privacy",[
