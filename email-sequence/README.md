@@ -1,6 +1,6 @@
-# GetMyAgency free-sample list + 5-email sequence (TEST MODE, NOT LIVE)
+# GetMyAgency free-sample list + 5-email sequence (LIVE)
 
-Branch: `free-sample-email-sequence`. Nothing here is deployed or merged.
+Live since 30 December 2026. The worker is deployed at https://getmyagency-sample-list.ezelife1.workers.dev and the signup form is on https://getmyagency.co.uk/shop/#inside.
 
 ## How it works
 1. The shop page (`shop/index.html`, section `#inside`) shows a signup box under "Save all three samples".

@@ -1,4 +1,4 @@
-# Separate worker for the GetMyAgency free-sample list. Deployed in test mode.
+# Separate worker for the GetMyAgency free-sample list. Deployed in live mode.
 # Do not reuse any getmycrm worker name, database or secret.
 name = "getmyagency-sample-list"
 main = "worker.js"
@@ -7,15 +7,14 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-SEND_MODE = "test"                 # off | test | live
+SEND_MODE = "live"                 # off | test | live
 DEBUG_RETURN_CONFIRM_URL = "false"
 TEST_RECIPIENTS = "hello@getmyagency.co.uk"
 SEQUENCE_ENABLED = "true"
 PUBLIC_BASE_URL = "https://getmyagency-sample-list.ezelife1.workers.dev"
 ALLOWED_ORIGINS = "https://getmyagency.co.uk,https://www.getmyagency.co.uk"
-# Before merging, images load from the branch.
-# After merging, change to https://getmyagency.co.uk/email-assets/.
-EMAIL_ASSET_BASE = "https://raw.githubusercontent.com/ezelife1/getmyagency/free-sample-email-sequence/email-assets/"
+# Images are served from the live website.
+EMAIL_ASSET_BASE = "https://getmyagency.co.uk/email-assets/"
 # Sender: defined in emails/sequence.json (bundled as sequence.js).
 # From: Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>
 # Reply-To: hello@getmyagency.co.uk
