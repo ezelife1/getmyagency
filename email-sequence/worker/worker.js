@@ -135,7 +135,6 @@ async function launchEmail(env, sub, email, kind, idemKey) {
     language: "en",
     enable_tracking: false,
   };
-  if (env.FROM_EMAIL_OVERRIDE) payload.from_email = env.FROM_EMAIL_OVERRIDE;
   const r = await bulko(env, "POST", "/campaigns/launch", payload, { "Idempotency-Key": idemKey });
   await env.DB.prepare("INSERT OR REPLACE INTO sends (subscriber_id, kind, campaign_id, status, http_status, created_at) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(id, kind, r.data?.id ?? null, r.ok ? (r.data?.status ?? "queued") : "error", r.status, now()).run();

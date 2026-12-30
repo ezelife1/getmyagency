@@ -171,7 +171,12 @@
       "info": ""
     },
     {
-      "name": "from address is hello@getmyagency.co.uk",
+      "name": "all emails come from Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "all replies go to hello@getmyagency.co.uk",
       "pass": true,
       "info": ""
     },

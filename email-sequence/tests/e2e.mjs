@@ -189,7 +189,8 @@ check("rate limit kicks in", limited);
 // payload checks
 const sample = launches().find(c => c.body.name.includes("email 1")).body;
 fs.writeFileSync(new URL("../preview/sent-email-1-payload.json", import.meta.url), JSON.stringify({ ...sample, recipients: sample.recipients }, null, 2));
-check("from address is hello@getmyagency.co.uk", sample.from_email === "hello@getmyagency.co.uk");
+check("all emails come from Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>", launches().every(c => c.body.from_email === "hello@outreach.getmywebsite.uk" && c.body.sender_name === "Kieran from GetMyAgency"));
+check("all replies go to hello@getmyagency.co.uk", launches().every(c => c.body.reply_to === "hello@getmyagency.co.uk"));
 check("placeholders filled", !/\{\{first_name/.test(sample.body) && sample.body.includes("Hi Kieran,"));
 
 const sends = db.prepare("SELECT s.email, x.kind, x.campaign_id, x.status, x.http_status FROM sends x JOIN subscribers s ON s.id = x.subscriber_id ORDER BY x.created_at").all();

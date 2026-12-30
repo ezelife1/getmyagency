@@ -1,6 +1,6 @@
 # GetMyAgency free sample: confirmation email + 5-email sequence (DRAFT, not live)
 
-Sender: Kieran from GetMyAgency <hello@getmyagency.co.uk>, reply-to hello@getmyagency.co.uk
+Sender: Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>, reply-to hello@getmyagency.co.uk
 
 Timing: confirmation email straight after signup; email 1 straight after the confirmation click; emails 2–5 on days 2, 4, 7 and 9 after confirmation.
 

@@ -16,6 +16,10 @@ Branch: `free-sample-email-sequence`. Nothing here is deployed or merged.
 6. Unsubscribe: Bulko adds its own one-click unsubscribe to every campaign email. The worker also has
    `/unsubscribe` and can receive Bulko webhooks at `/webhooks/bulko`.
 
+## Sender
+Emails are sent from **Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>**, using the sending domain already verified in Bulko.
+Replies go to **hello@getmyagency.co.uk**. No additional sending domain is needed for this sequence.
+
 ## Safety switches (worker/wrangler.toml)
 - `SEND_MODE = "off"` (default): store signups, send nothing.
 - `SEND_MODE = "test"`: only send to `TEST_RECIPIENTS` (hello@getmyagency.co.uk).

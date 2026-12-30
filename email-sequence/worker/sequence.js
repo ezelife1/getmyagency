@@ -1,7 +1,7 @@
 // Generated from sequence.json. Edit sequence.json, then regenerate.
 export default {
   "sender": {
-    "from_email": "hello@getmyagency.co.uk",
+    "from_email": "hello@outreach.getmywebsite.uk",
     "sender_name": "Kieran from GetMyAgency",
     "reply_to": "hello@getmyagency.co.uk"
   },

@@ -14,7 +14,9 @@ ALLOWED_ORIGINS = "https://getmyagency.co.uk,https://www.getmyagency.co.uk"
 # Images default to https://getmyagency.co.uk/email-assets/ (available after merging).
 # For a test before merging, set:
 # EMAIL_ASSET_BASE = "https://raw.githubusercontent.com/ezelife1/getmyagency/free-sample-email-sequence/email-assets/"
-# FROM_EMAIL_OVERRIDE = "hello@outreach.getmywebsite.uk"   # only for a test before getmyagency.co.uk is verified in Bulko
+# Sender: defined in emails/sequence.json (bundled as sequence.js).
+# From: Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>
+# Reply-To: hello@getmyagency.co.uk
 
 [triggers]
 crons = ["*/15 * * * *"]
