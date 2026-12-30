@@ -1,28 +1,8 @@
-# GetMyAgency free sample: confirmation email + 5-email sequence (DRAFT, not live)
+# GetMyAgency free sample: 5-email sequence (DRAFT, not live)
 
 Sender: Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>, reply-to hello@getmyagency.co.uk
 
-Timing: confirmation email straight after signup; email 1 straight after the confirmation click; emails 2–5 on days 2, 4, 7 and 9 after confirmation.
-
-## Confirmation email (double opt-in)
-
-**Subject:** Please confirm your email to get the free Demo Checklist  
-**Preview text:** One click and I'll send you the Demo Checklist and three samples.  
-**Headline:** One quick click to get your checklist.
-
-Hi {{first_name|there}},
-
-Thanks for asking for the free Demo Checklist. Please confirm your email address and I'll send it over:
-
-[Yes, send me the checklist]({{confirm_url}})
-
-Once you've confirmed, I'll email you the Demo Checklist and the Blueprint samples, then four short emails over the next week or so about how I build demos and sell websites to local businesses.
-
-If you didn't ask for this, just ignore this email and you won't hear from me.
-
-_You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below._
-
----
+Timing: email 1 straight after signup; emails 2–5 on days 2, 4, 7 and 9 after signup.
 
 ## Email 1 (day 0)
 
@@ -32,7 +12,7 @@ _You're receiving this because you asked for the free Demo Checklist and Bluepri
 
 Hi {{first_name|there}},
 
-Thanks for confirming. Here are your three free samples from inside the AI Website Agency Blueprint:
+Thanks for signing up. Here are your three free samples from inside the AI Website Agency Blueprint:
 
 [Read the free samples](https://getmyagency.co.uk/shop/#inside)
 

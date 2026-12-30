@@ -7,7 +7,7 @@
 //   SEND_MODE = "off"      -> nothing is sent; signups are stored only (default)
 //   SEND_MODE = "test"     -> emails only go to addresses in TEST_RECIPIENTS (e.g. hello@getmyagency.co.uk)
 //   SEND_MODE = "live"     -> normal sending
-//   SEQUENCE_ENABLED=false -> confirmation + email 1 only, no follow-ups scheduled
+//   SEQUENCE_ENABLED=false -> email 1 only, no follow-ups scheduled
 
 import sequence from "./sequence.js";
 import { renderHtml, renderText, personalise, escapeHtml } from "./render.js";
@@ -27,9 +27,6 @@ function b64url(bytes) {
   let s = "";
   for (const b of bytes) s += String.fromCharCode(b);
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-function randomToken() {
-  return b64url(crypto.getRandomValues(new Uint8Array(24)));
 }
 async function sha256(s) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -174,23 +171,29 @@ async function subscribe(req, env) {
 
   if (existing && ["confirmed", "completed"].includes(existing.status)) return generic; // already on the list: no duplicate, no email
   if (existing && existing.status === "unsubscribed") { await logEvent(env, id, "signup_ignored_unsubscribed"); return generic; }
-  if (existing && existing.status === "pending" && existing.confirm_sent_at && t - existing.confirm_sent_at < 600) return generic; // don't spam confirmations
+  if (existing && existing.status === "bounced") { await logEvent(env, id, "signup_ignored_bounced"); return generic; }
 
-  const token = randomToken();
-  const tokenHash = await sha256(token);
-  await env.DB.prepare(`INSERT INTO subscribers (id, email, first_name, status, consent_text, consent_at, consent_source, confirm_token_hash, confirm_expires_at, confirm_sent_at, created_at, updated_at)
-    VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(id) DO UPDATE SET first_name = excluded.first_name, status = 'pending', consent_text = excluded.consent_text, consent_at = excluded.consent_at,
-    consent_source = excluded.consent_source, confirm_token_hash = excluded.confirm_token_hash, confirm_expires_at = excluded.confirm_expires_at, confirm_sent_at = excluded.confirm_sent_at, updated_at = excluded.updated_at`)
-    .bind(id, email, first || null, CONSENT_TEXT, t, String(data.source || "shop-sample").slice(0, 60), tokenHash, t + CONFIRM_TTL, t, t, t).run();
-  await logEvent(env, id, "signup_pending");
+  // Stop suppressed addresses before starting a new sequence.
+  if (sendMode(env) !== "off" && mayEmail(env, email)) {
+    const sup = await isSuppressed(env, email);
+    if (sup === true) {
+      await logEvent(env, id, "signup_ignored_suppressed");
+      return generic;
+    }
+  }
 
-  const confirmUrl = `${env.PUBLIC_BASE_URL}/confirm?s=${id}&t=${token}`;
-  const sub = { id, email, first_name: first };
-  const email1 = { ...sequence.confirm, body: sequence.confirm.body };
-  const rendered = { ...email1, body: email1.body.map(p => p.replace(/\{\{confirm_url\}\}/g, confirmUrl)) };
-  await launchEmail(env, sub, rendered, "confirm", `gma-sample-confirm-${id}-${tokenHash.slice(0, 10)}`);
-  if (sendMode(env) === "off" && env.DEBUG_RETURN_CONFIRM_URL === "true") return json({ ok: true, message: "check_email", debug_confirm_url: confirmUrl }, 200, cors);
+  // Single opt-in: the consented signup starts the sequence immediately.
+  // Only a new or old pending record can be written, so concurrent requests cannot restart it.
+  const written = await env.DB.prepare(`INSERT INTO subscribers (id, email, first_name, status, consent_text, consent_at, consent_source, confirm_token_hash, confirm_expires_at, confirm_sent_at, confirmed_at, next_step, next_send_at, created_at, updated_at)
+    VALUES (?, ?, ?, 'confirmed', ?, ?, ?, NULL, NULL, NULL, ?, 1, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET first_name = excluded.first_name, status = 'confirmed', consent_text = excluded.consent_text, consent_at = excluded.consent_at,
+    consent_source = excluded.consent_source, confirm_token_hash = NULL, confirm_expires_at = NULL, confirm_sent_at = NULL,
+    confirmed_at = excluded.confirmed_at, next_step = 1, next_send_at = excluded.next_send_at, updated_at = excluded.updated_at
+    WHERE subscribers.status = 'pending'`)
+    .bind(id, email, first || null, CONSENT_TEXT, t, String(data.source || "shop-sample").slice(0, 60), t, t, t, t).run();
+  if ((written?.meta?.changes ?? written?.changes ?? 0) === 0) return generic;
+  await logEvent(env, id, "signup_confirmed");
+  await runDue(env, id);
   return generic;
 }
 
@@ -200,14 +203,15 @@ async function confirm(req, env, url) {
   if (!/^[0-9a-f]{32}$/.test(id) || !token) return page("That link isn't valid", "Please use the link in your confirmation email, or sign up again from the shop page.", 400);
   const sub = await getSub(env, id);
   if (!sub) return page("That link isn't valid", "Please sign up again from the shop page.", 404);
-  if (["confirmed", "completed"].includes(sub.status)) return page("You're already confirmed", "Download your free Demo Checklist below. The free samples are still available to read.", 200, true);
+  if (["confirmed", "completed"].includes(sub.status)) return page("You're already signed up", "Download your free Demo Checklist below. The free samples are still available to read.", 200, true);
   if (sub.status === "unsubscribed") return page("You're unsubscribed", "This address has been removed from the list. Sign up again from the shop page if that was a mistake.", 410);
   const hash = await sha256(token);
   if (!sub.confirm_token_hash || !safeEqual(hash, sub.confirm_token_hash)) return page("That link isn't valid", "Please use the latest confirmation email, or sign up again from the shop page.", 400);
   const t = now();
   if (sub.confirm_expires_at && t > sub.confirm_expires_at) return page("That link has expired", "Confirmation links last 3 days. Please sign up again from the shop page.", 410);
 
-  await env.DB.prepare("UPDATE subscribers SET status = 'confirmed', confirmed_at = ?, confirm_token_hash = NULL, next_step = 1, next_send_at = ?, updated_at = ? WHERE id = ?").bind(t, t, t, id).run();
+  const confirmed = await env.DB.prepare("UPDATE subscribers SET status = 'confirmed', confirmed_at = ?, confirm_token_hash = NULL, next_step = 1, next_send_at = ?, updated_at = ? WHERE id = ? AND status = ? AND confirm_token_hash = ?").bind(t, t, t, id, sub.status, hash).run();
+  if ((confirmed?.meta?.changes ?? confirmed?.changes ?? 0) === 0) return page("This link is no longer available", "Please check your inbox, or sign up again from the shop page.", 409);
   await logEvent(env, id, "confirmed");
   await runDue(env, id);
   return page("Thanks, you're confirmed", "Your free Demo Checklist and Blueprint samples are on their way to your inbox. You can download the checklist now.", 200, true);

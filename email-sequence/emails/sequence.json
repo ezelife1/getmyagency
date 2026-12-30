@@ -16,38 +16,6 @@
     "shop": "https://getmyagency.co.uk/shop/",
     "buy": "https://getmyagency.co.uk/shop/#buy"
   },
-  "confirm": {
-    "subject": "Please confirm your email to get the free Demo Checklist",
-    "preheader": "One click and I'll send you the Demo Checklist and three samples.",
-    "body": [
-      "Hi {{first_name|there}},",
-      "Thanks for asking for the free Demo Checklist. Please confirm your email address and I'll send it over:",
-      "[BUTTON:Yes, send me the checklist|{{confirm_url}}]",
-      "Once you've confirmed, I'll email you the Demo Checklist and the Blueprint samples, then four short emails over the next week or so about how I build demos and sell websites to local businesses.",
-      "If you didn't ask for this, just ignore this email and you won't hear from me."
-    ],
-    "design": {
-      "label": "Confirm your email",
-      "headline": [
-        "One quick click",
-        {
-          "accent": "to get your checklist."
-        }
-      ],
-      "blocks": [
-        {
-          "after": 4,
-          "type": "demo",
-          "file": "demo-church-plumbing.jpg",
-          "width": 1040,
-          "height": 685,
-          "alt": "GetMyWebsite demo website for Church Plumbing and Heating",
-          "caption": "Church Plumbing and Heating",
-          "href": "https://getmyagency.co.uk/shop/#inside"
-        }
-      ]
-    }
-  },
   "emails": [
     {
       "step": 1,
@@ -56,7 +24,7 @@
       "preheader": "Download the 20-point checklist and see three pages from inside the £27 Blueprint.",
       "body": [
         "Hi {{first_name|there}},",
-        "Thanks for confirming. Here are your three free samples from inside the AI Website Agency Blueprint:",
+        "Thanks for signing up. Here are your three free samples from inside the AI Website Agency Blueprint:",
         "[BUTTON:Read the free samples|https://getmyagency.co.uk/shop/#inside]",
         "They show three things I do in my own business: how I compare my £20 and £35 monthly plans, the checks I make on a demo before I show it to an owner, and how I priced a customer upgrade.",
         "Here's your free 20-point Demo Checklist: what I check before a demo goes to an owner.",

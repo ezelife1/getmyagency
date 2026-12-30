@@ -2,8 +2,8 @@ import fs from "node:fs";
 import seq from "../worker/sequence.js";
 import { renderHtml, renderText, personalise, PREVIEW_ASSET_BASE } from "../worker/render.js";
 const out = new URL("../preview/", import.meta.url);
-const all = [{ key: "00-confirm", day: null, ...seq.confirm }, ...seq.emails.map(e => ({ key: "0" + e.step + "-day" + e.day, ...e }))];
-const md = ["# GetMyAgency free sample: confirmation email + 5-email sequence (DRAFT, not live)", "", "Sender: " + seq.sender.sender_name + " <" + seq.sender.from_email + ">, reply-to " + seq.sender.reply_to, "", "Timing: confirmation email straight after signup; email 1 straight after the confirmation click; emails 2–5 on days 2, 4, 7 and 9 after confirmation.", ""];
+const all = [...seq.emails.map(e => ({ key: "0" + e.step + "-day" + e.day, ...e }))];
+const md = ["# GetMyAgency free sample: 5-email sequence (DRAFT, not live)", "", "Sender: " + seq.sender.sender_name + " <" + seq.sender.from_email + ">, reply-to " + seq.sender.reply_to, "", "Timing: email 1 straight after signup; emails 2–5 on days 2, 4, 7 and 9 after signup.", ""];
 const vars = { first_name: "Kieran", confirm_url: "https://getmyagency-sample-list.example.workers.dev/confirm?s=EXAMPLE&t=EXAMPLE", unsubscribe_url: "https://getmyagency-sample-list.example.workers.dev/unsubscribe?s=EXAMPLE&t=EXAMPLE" };
 for (const e of all) {
   const em = { ...e, subject: personalise(e.subject, vars), body: e.body.map(p => personalise(p, vars)) };

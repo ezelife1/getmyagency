@@ -20,7 +20,7 @@
       .then(function (res) {
         if (res.ok && res.d.ok) {
           form.querySelectorAll("input,button").forEach(function (el) { el.disabled = true; });
-          status.textContent = "Thanks! Please check your inbox and click the confirmation link. If it's not there, look in spam or junk.";
+          status.textContent = "Done! Your Demo Checklist is on its way, check your inbox (and spam).";
         } else {
           button.disabled = false;
           status.textContent = res.d && res.d.error === "too_many_requests" ? "Too many tries. Please try again in a little while." : "Sorry, that didn't work. Please try again, or email hello@getmyagency.co.uk.";

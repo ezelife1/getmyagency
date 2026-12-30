@@ -7,10 +7,13 @@ Live since 30 December 2026. The worker is deployed at https://getmyagency-sampl
    The samples stay readable without signing up (alongside, not gated).
 2. The form posts email, optional first name and the consent tick to the separate worker
    `getmyagency-sample-list` (`POST /subscribe`).
-3. The worker stores the signup as `pending` in its own D1 database and sends a confirmation email
-   (double opt-in) through Bulko as a new campaign named `GMA sample confirm ...`.
-4. When the person clicks the link (`GET /confirm`), they become `confirmed` and email 1 goes out.
-5. A cron trigger every 15 minutes sends emails 2-5 when due: day 2, 4, 7 and 9 after confirmation.
+3. The worker stores a valid signup with consent as `confirmed` in its own D1 database (single opt-in).
+   Honeypot, rate limiting and suppression checks still apply.
+4. Email 1 goes out straight away through Bulko, with the link to download the free Demo Checklist PDF
+   at https://getmyagency.co.uk/free/demo-checklist.pdf. No separate confirmation email is sent.
+   People with an old pending signup can still use an unexpired confirmation link (GET /confirm),
+   which starts their sequence from that moment. They can also sign up again through the form.
+5. A cron trigger every 15 minutes sends emails 2-5 when due: day 2, 4, 7 and 9 after signup.
    Before each send the worker checks Bulko's suppression list, so anyone who used Bulko's unsubscribe
    link, bounced or complained gets nothing more.
 6. Unsubscribe: Bulko adds its own one-click unsubscribe to every campaign email. The worker also has
@@ -26,7 +29,7 @@ Replies go to **hello@getmyagency.co.uk**. No additional sending domain is neede
 - `SEND_MODE = "live"`: normal sending.
 
 ## Files
-- `emails/sequence.json`, `emails/EMAILS.md`: the confirmation email and the 5 emails.
+- `emails/sequence.json`, `emails/EMAILS.md`: the 5 emails.
 - `worker/`: worker.js, render.js, sequence.js, schema.sql, wrangler.toml.
 - `site/`: the form HTML/CSS/JS that was added to the shop page.
 - `tests/e2e.mjs`: local end-to-end test with Bulko mocked (no email sent).
@@ -43,4 +46,4 @@ The worker sends the HTML design. A plain-text version is generated and saved fo
 campaign API accepts only one body, so it does not document sending HTML and plain text together.
 
 ## Data clean-up
-The worker's 15-minute cron deletes unconfirmed signups 30 days after the latest signup attempt, plus their send and event records, and deletes rate-limit IP hashes older than 24 hours.
+The worker's 15-minute cron deletes old pending signups from the previous double opt-in process 30 days after the latest signup attempt, plus their send and event records, and deletes rate-limit IP hashes older than 24 hours.
