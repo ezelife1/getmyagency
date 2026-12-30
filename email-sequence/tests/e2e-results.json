@@ -26,34 +26,29 @@
       "info": ""
     },
     {
-      "name": "signup stored as pending",
-      "pass": true,
-      "info": ""
-    },
-    {
       "name": "SEND_MODE=off sends nothing",
       "pass": true,
       "info": ""
     },
     {
-      "name": "confirmation link issued",
+      "name": "signup returns no confirmation link",
       "pass": true,
       "info": ""
     },
     {
-      "name": "wrong confirm token rejected",
+      "name": "signup stored as confirmed immediately",
       "pass": true,
       "info": ""
     },
     {
-      "name": "confirm page ok",
+      "name": "email 1 launched immediately on signup",
       "pass": true,
       "info": ""
     },
     {
-      "name": "email 1 launched after confirm",
+      "name": "email 2 scheduled two days after signup",
       "pass": true,
-      "info": "GMA sample email 1 bbfe19e6"
+      "info": ""
     },
     {
       "name": "email 1 goes only to hello@",
@@ -61,7 +56,12 @@
       "info": ""
     },
     {
-      "name": "repeat confirm does not resend",
+      "name": "consent recorded exactly",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "repeat signup does not resend",
       "pass": true,
       "info": ""
     },
@@ -186,7 +186,7 @@
       "info": ""
     },
     {
-      "name": "confirmation email mentions checklist",
+      "name": "no confirmation emails sent",
       "pass": true,
       "info": ""
     },
@@ -197,6 +197,116 @@
     },
     {
       "name": "confirmation page shows checklist download",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "suppressed new signup gets no email",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "concurrent duplicate signups send only one email",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 2 scheduled from signup day 2",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 2 not sent early",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 2 sent on schedule",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 3 scheduled from signup day 4",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 3 not sent early",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 3 sent on schedule",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 4 scheduled from signup day 7",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 4 not sent early",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 4 sent on schedule",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 5 scheduled from signup day 9",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 5 not sent early",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 5 sent on schedule",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "wrong legacy confirm token rejected",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "legacy confirm starts sequence immediately",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "repeat legacy confirm does not resend",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "expired legacy link rejected",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "legacy confirmation respects suppression",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "old pending subscriber can sign up directly",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "old link after direct signup does not resend",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "form shows direct signup success message",
       "pass": true,
       "info": ""
     },
@@ -272,6 +382,55 @@
       "campaign_id": null,
       "status": null,
       "http_status": null
+    },
+    {
+      "email": "concurrent@example.com",
+      "kind": "email 1 04623386",
+      "campaign_id": 90007,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "concurrent@example.com",
+      "kind": "email 2 04623386",
+      "campaign_id": 90008,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "concurrent@example.com",
+      "kind": "email 3 04623386",
+      "campaign_id": 90009,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "concurrent@example.com",
+      "kind": "email 4 04623386",
+      "campaign_id": 90010,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "concurrent@example.com",
+      "kind": "email 5 04623386",
+      "campaign_id": 90011,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "legacy@example.com",
+      "kind": "email 1 2aa1d6a9",
+      "campaign_id": 90012,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "pendingagain@example.com",
+      "kind": "email 1 f4bcf8ba",
+      "campaign_id": 90013,
+      "status": "pending",
+      "http_status": 202
     }
   ]
 }

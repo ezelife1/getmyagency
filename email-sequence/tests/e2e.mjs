@@ -1,6 +1,7 @@
 // Local end-to-end test. Bulko is MOCKED: no network calls, no email is sent.
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import worker, { runDue, subscriberId, unsubscribeToken } from "../worker/worker.js";
 import currentSequence from "../worker/sequence.js";
 import { CONSENT_TEXT } from "../worker/worker.js";
@@ -70,31 +71,28 @@ r = await post({ email: "not-an-email", consent: true }); check("rejects invalid
 r = await post({ email: "hello@getmyagency.co.uk", consent: false }); check("rejects missing consent", r.status === 400);
 r = await post({ email: "bot@example.com", consent: true, website: "spam" }); check("honeypot silently ignored", r.status === 200 && !(await env.DB.prepare("SELECT * FROM subscribers WHERE email = ?").bind("bot@example.com").first()));
 
-// 3. signup -> confirmation email (mock)
+// 3. off mode stores a subscribed person without sending
 env.SEND_MODE = "off";
-r = await post({ email: "Hello@GetMyAgency.co.uk", first_name: "Kieran", consent: true });
+r = await post({ email: "offmode@example.com", consent: true });
 let d = await r.json();
-check("signup stored as pending", (await env.DB.prepare("SELECT status FROM subscribers WHERE email = ?").bind("hello@getmyagency.co.uk").first())?.status === "pending");
 check("SEND_MODE=off sends nothing", launches().length === 0);
-const confirmUrl = d.debug_confirm_url;
-check("confirmation link issued", /\/confirm\?s=[0-9a-f]{32}&t=/.test(confirmUrl || ""));
+check("signup returns no confirmation link", r.status === 200 && !d.debug_confirm_url);
+db.prepare("DELETE FROM subscribers WHERE email='offmode@example.com'").run();
 
-// 4. confirm with bad token
-r = await worker.fetch(new Request(confirmUrl.replace(/t=.*/, "t=wrong")), env, ctx);
-check("wrong confirm token rejected", r.status === 400);
-
-// 5. confirm in test mode -> email 1
+// 4. valid signup -> immediate email 1
 env.SEND_MODE = "test";
-r = await worker.fetch(new Request(confirmUrl), env, ctx);
-const initialConfirmationHtml = await r.text();
-fs.writeFileSync(new URL("../preview/confirmation-page.html", import.meta.url), initialConfirmationHtml);
-check("confirm page ok", r.status === 200 && initialConfirmationHtml.includes("confirmed") && initialConfirmationHtml.includes("https://getmyagency.co.uk/free/demo-checklist.pdf"));
-check("email 1 launched after confirm", launches().length === 1 && launches()[0].body.name.startsWith("GMA sample email 1"), launches().map(c => c.body.name).join(", "));
+r = await post({ email: "Hello@GetMyAgency.co.uk", first_name: "Kieran", consent: true });
+d = await r.json();
+const direct = await env.DB.prepare("SELECT * FROM subscribers WHERE email=?").bind("hello@getmyagency.co.uk").first();
+check("signup stored as confirmed immediately", direct?.status === "confirmed" && direct.confirmed_at === clock && direct.created_at === clock);
+check("email 1 launched immediately on signup", r.status === 200 && launches().length === 1 && launches()[0].body.name.startsWith("GMA sample email 1"));
+check("email 2 scheduled two days after signup", direct?.next_step === 2 && direct?.next_send_at === clock + 2 * 86400);
 check("email 1 goes only to hello@", launches()[0]?.body.recipients[0].email === "hello@getmyagency.co.uk");
+check("consent recorded exactly", direct?.consent_text === CONSENT_TEXT);
 
-// 6. repeat confirm doesn't resend
-await worker.fetch(new Request(confirmUrl), env, ctx);
-check("repeat confirm does not resend", launches().length === 1);
+// 5. repeat signup doesn't resend
+await post({ email: "hello@getmyagency.co.uk", consent: true });
+check("repeat signup does not resend", launches().length === 1);
 
 // 7. time travel through the sequence
 const advance = async (days) => { clock += days * 86400; return runDue(env); };
@@ -109,10 +107,8 @@ check("sequence completed after email 5", st.status === "completed" && st.next_s
 await advance(5); check("nothing after completion", launches().length === 5);
 
 // 8. test mode blocks other recipients
-env.SEND_MODE = "off";
-r = await post({ email: "someone@example.com", first_name: "Sam", consent: true }); d = await r.json();
 env.SEND_MODE = "test";
-await worker.fetch(new Request(d.debug_confirm_url), env, ctx);
+r = await post({ email: "someone@example.com", first_name: "Sam", consent: true }); d = await r.json();
 await advance(10);
 check("test mode never emails anyone except TEST_RECIPIENTS", launches().every(c => c.body.recipients.every(x => x.email === "hello@getmyagency.co.uk")), "launches=" + launches().length);
 
@@ -126,11 +122,8 @@ const s2 = await env.DB.prepare("SELECT status FROM subscribers WHERE id=?").bin
 check("unsubscribe link stops the sequence", r.status === 200 && s2.status === "unsubscribed" && suppressed.has("someone@example.com"));
 
 // 10. Bulko suppression (e.g. clicked Bulko's own unsubscribe) stops later emails
-env.SEND_MODE = "off";
-r = await post({ email: "third@example.com", consent: true }); d = await r.json();
-await worker.fetch(new Request(d.debug_confirm_url), env, ctx);
 env.SEND_MODE = "live";
-await runDue(env); // sends email 1 to third
+r = await post({ email: "third@example.com", consent: true }); d = await r.json();
 const before = launches().length;
 suppressed.add("third@example.com");
 await advance(3);
@@ -198,7 +191,7 @@ check("rate limit kicks in", limited);
  check("checklist PDF exists", fs.existsSync(new URL("../repo/free/demo-checklist.pdf", import.meta.url)) || fs.existsSync(new URL("../../free/demo-checklist.pdf", import.meta.url)));
  const form = fs.readFileSync(new URL("../site/signup-form.html", import.meta.url), "utf8");
  check("stored consent matches form wording", form.includes(CONSENT_TEXT) && CONSENT_TEXT.includes("Demo Checklist"));
- check("confirmation email mentions checklist", currentSequence.confirm.body.join(" ").includes("Demo Checklist"));
+ check("no confirmation emails sent", launches().every(c => !c.body.name.includes("confirm")) && !currentSequence.confirm);
  const again = await worker.fetch(new Request("https://sample.test/confirm?s=" + await subscriberId("hellothird@example.com") + "&t=none"), env, ctx);
  check("confirmation page for unknown address gives no checklist", !(await again.text()).includes(pdf));
 
@@ -207,6 +200,65 @@ check("rate limit kicks in", limited);
  const conf = await worker.fetch(new Request("https://sample.test/confirm?s=" + id + "&t=already-confirmed"), env, ctx);
  const html = await conf.text();
  check("confirmation page shows checklist download", conf.status === 200 && html.includes(pdf));
+}
+
+// Single opt-in edge cases and legacy confirmation links
+{
+ const ipPost = (email, ip, extra = {}) => worker.fetch(new Request("https://sample.test/subscribe", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://getmyagency.co.uk", "CF-Connecting-IP": ip }, body: JSON.stringify({ email, consent: true, ...extra }) }), env, ctx);
+ const to = email => launches().filter(c => c.body.recipients.some(x => x.email === email));
+ const row = email => db.prepare("SELECT * FROM subscribers WHERE email=?").get(email);
+ const addPending = async (email, expires = clock + 3 * 86400) => {
+   const id = await subscriberId(email);
+   const hash = createHash("sha256").update("legacy-token").digest("hex");
+   db.prepare("INSERT INTO subscribers (id,email,status,consent_text,consent_at,confirm_token_hash,confirm_expires_at,confirm_sent_at,created_at,updated_at) VALUES (?,?, 'pending','old consent',?,?,?,?,?,?)")
+     .run(id,email,clock,hash,expires,clock,clock,clock);
+   return "https://sample.test/confirm?s=" + id + "&t=legacy-token";
+ };
+ env.SEND_MODE = "live";
+ suppressed.add("blocked@example.com");
+ r = await ipPost("blocked@example.com","9.9.9.1");
+ check("suppressed new signup gets no email", r.status === 200 && to("blocked@example.com").length === 0 && !row("blocked@example.com"));
+
+ await Promise.all([ipPost("concurrent@example.com","9.9.9.2"),ipPost("concurrent@example.com","9.9.9.2")]);
+ check("concurrent duplicate signups send only one email", to("concurrent@example.com").length === 1);
+ const began = row("concurrent@example.com").confirmed_at;
+ for (const [day, step] of [[2,2],[4,3],[7,4],[9,5]]) {
+   check("email " + step + " scheduled from signup day " + day, row("concurrent@example.com").next_step === step && row("concurrent@example.com").next_send_at === began + day * 86400);
+   clock = began + day * 86400 - 1;
+   await runDue(env, await subscriberId("concurrent@example.com"));
+   check("email " + step + " not sent early", to("concurrent@example.com").length === step - 1);
+   clock++;
+   await runDue(env, await subscriberId("concurrent@example.com"));
+   check("email " + step + " sent on schedule", to("concurrent@example.com").length === step);
+ }
+
+ const legacy = await addPending("legacy@example.com");
+ r = await worker.fetch(new Request(legacy.replace("legacy-token","wrong")),env,ctx);
+ check("wrong legacy confirm token rejected", r.status === 400 && to("legacy@example.com").length === 0);
+ r = await worker.fetch(new Request(legacy),env,ctx);
+ const initialConfirmationHtml = await r.text();
+ fs.writeFileSync(new URL("../preview/confirmation-page.html",import.meta.url),initialConfirmationHtml);
+ check("legacy confirm starts sequence immediately", r.status === 200 && initialConfirmationHtml.includes("https://getmyagency.co.uk/free/demo-checklist.pdf") && to("legacy@example.com").length === 1 && row("legacy@example.com").next_send_at === clock + 2 * 86400);
+ await worker.fetch(new Request(legacy),env,ctx);
+ check("repeat legacy confirm does not resend", to("legacy@example.com").length === 1);
+
+ const expired = await addPending("expired@example.com",clock-1);
+ r = await worker.fetch(new Request(expired),env,ctx);
+ check("expired legacy link rejected",r.status === 410 && to("expired@example.com").length === 0);
+
+ suppressed.add("legacyblocked@example.com");
+ const blockedLegacy = await addPending("legacyblocked@example.com");
+ await worker.fetch(new Request(blockedLegacy),env,ctx);
+ check("legacy confirmation respects suppression",to("legacyblocked@example.com").length === 0 && row("legacyblocked@example.com").status === "unsubscribed");
+
+ const pending = await addPending("pendingagain@example.com");
+ await ipPost("pendingagain@example.com","9.9.9.3");
+ check("old pending subscriber can sign up directly",to("pendingagain@example.com").length === 1 && row("pendingagain@example.com").status === "confirmed" && row("pendingagain@example.com").confirm_token_hash === null);
+ await worker.fetch(new Request(pending),env,ctx);
+ check("old link after direct signup does not resend",to("pendingagain@example.com").length === 1);
+
+ const js=fs.readFileSync(new URL("../site/signup-form.js",import.meta.url),"utf8");
+ check("form shows direct signup success message",js.includes("Done! Your Demo Checklist is on its way, check your inbox (and spam)."));
 }
 
 // payload checks
