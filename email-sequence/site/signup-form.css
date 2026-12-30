@@ -1,0 +1,18 @@
+/* GetMyAgency free-sample signup (draft) */
+.gma-signup{margin:26px 0 0;padding:20px;background:#0d0e10;color:#fff;border-radius:14px;border-top:5px solid #ffda17;max-width:460px}
+.gma-signup .gma-signup-title{margin:0 0 6px;font-weight:bold;font-size:18px;color:#fff;background:none;padding:0}
+.gma-signup .gma-signup-sub{margin:0 0 12px;font-size:14px;color:#e6e4dc;background:none;padding:0;letter-spacing:normal}
+.gma-signup-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gma-signup label{display:block;font-size:13px;font-weight:bold;margin:0 0 4px;color:#fff}
+.gma-signup label span{font-weight:normal;color:#c1c1c3}
+.gma-signup input[type=email],.gma-signup input[name=first_name]{font:inherit;width:100%;box-sizing:border-box;border:1px solid #3a3a3d;border-radius:6px;padding:10px;margin-top:4px;background:#fff;color:#111}
+.gma-signup .gma-consent{display:flex;gap:9px;align-items:flex-start;font-weight:normal;font-size:13px;line-height:1.45;margin:14px 0 12px;color:#e6e4dc}
+.gma-signup .gma-consent input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:#ffda17}
+.gma-signup button{background:#ffda17;color:#111;border:0;border-radius:6px;font:inherit;font-weight:bold;font-size:15px;padding:12px 17px;cursor:pointer}
+.gma-signup button[disabled]{opacity:.6;cursor:default}
+.gma-signup .gma-privacy{font-size:12px;color:#c1c1c3;margin:12px 0 0;background:none;padding:0;letter-spacing:normal}
+.gma-signup .gma-privacy a{color:#ffda17}
+.gma-signup .gma-status{font-size:14px;margin:10px 0 0;background:none;padding:0;color:#ffda17;letter-spacing:normal}
+.gma-signup .gma-status:empty{display:none}
+.gma-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:520px){.gma-signup-fields{grid-template-columns:1fr}}

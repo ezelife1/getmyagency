@@ -1,0 +1,44 @@
+[
+  {
+    "email": "00-confirm",
+    "htmlBytes": 11708,
+    "textBytes": 919,
+    "imageBytes": 73513,
+    "totalBytes": 85221
+  },
+  {
+    "email": "01-day0",
+    "htmlBytes": 15235,
+    "textBytes": 1157,
+    "imageBytes": 95944,
+    "totalBytes": 111179
+  },
+  {
+    "email": "02-day2",
+    "htmlBytes": 12920,
+    "textBytes": 1289,
+    "imageBytes": 73768,
+    "totalBytes": 86688
+  },
+  {
+    "email": "03-day4",
+    "htmlBytes": 16082,
+    "textBytes": 1263,
+    "imageBytes": 81249,
+    "totalBytes": 97331
+  },
+  {
+    "email": "04-day7",
+    "htmlBytes": 13705,
+    "textBytes": 1253,
+    "imageBytes": 3519,
+    "totalBytes": 17224
+  },
+  {
+    "email": "05-day9",
+    "htmlBytes": 15397,
+    "textBytes": 1357,
+    "imageBytes": 126687,
+    "totalBytes": 142084
+  }
+]

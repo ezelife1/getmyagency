@@ -1,0 +1,247 @@
+{
+  "results": [
+    {
+      "name": "CORS preflight allows shop origin",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "CORS preflight refuses other origins",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "rejects invalid email",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "rejects missing consent",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "honeypot silently ignored",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "signup stored as pending",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SEND_MODE=off sends nothing",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "confirmation link issued",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "wrong confirm token rejected",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "confirm page ok",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 1 launched after confirm",
+      "pass": true,
+      "info": "GMA sample email 1 bbfe19e6"
+    },
+    {
+      "name": "email 1 goes only to hello@",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "repeat confirm does not resend",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "nothing sent on day 1",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 2 sent on day 2",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 3 sent on day 4",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "cron rerun does not duplicate",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 4 sent on day 7",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "email 5 sent on day 9",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "sequence completed after email 5",
+      "pass": true,
+      "info": "{\"status\":\"completed\",\"next_send_at\":null}"
+    },
+    {
+      "name": "nothing after completion",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "test mode never emails anyone except TEST_RECIPIENTS",
+      "pass": true,
+      "info": "launches=5"
+    },
+    {
+      "name": "bad unsubscribe token rejected",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "unsubscribe link stops the sequence",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "address suppressed in Bulko gets no further emails",
+      "pass": true,
+      "info": "{\"status\":\"unsubscribed\"}"
+    },
+    {
+      "name": "unsubscribed address is not re-added by a new signup",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "webhook with bad signature rejected",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "signed unsubscribe webhook marks subscriber unsubscribed",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "rate limit kicks in",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up deletes unconfirmed signups older than 30 days",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up deletes related records of expired signups",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up keeps recent and renewed pending signups",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up keeps confirmed and unsubscribed records",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up deletes rate-limit IP hashes after 24 hours",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "all emails come from Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "all replies go to hello@getmyagency.co.uk",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "placeholders filled",
+      "pass": true,
+      "info": ""
+    }
+  ],
+  "sends": [
+    {
+      "email": "hello@getmyagency.co.uk",
+      "kind": "email 1 bbfe19e6",
+      "campaign_id": 90001,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "hello@getmyagency.co.uk",
+      "kind": "email 2 bbfe19e6",
+      "campaign_id": 90002,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "hello@getmyagency.co.uk",
+      "kind": "email 3 bbfe19e6",
+      "campaign_id": 90003,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "hello@getmyagency.co.uk",
+      "kind": "email 4 bbfe19e6",
+      "campaign_id": 90004,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "hello@getmyagency.co.uk",
+      "kind": "email 5 bbfe19e6",
+      "campaign_id": 90005,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "third@example.com",
+      "kind": "email 1 6a58a52f",
+      "campaign_id": 90006,
+      "status": "pending",
+      "http_status": 202
+    },
+    {
+      "email": "newpending@example.com",
+      "kind": "confirm",
+      "campaign_id": null,
+      "status": null,
+      "http_status": null
+    },
+    {
+      "email": "oldconfirmed@example.com",
+      "kind": "confirm",
+      "campaign_id": null,
+      "status": null,
+      "http_status": null
+    }
+  ]
+}
