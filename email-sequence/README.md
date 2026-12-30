@@ -30,3 +30,10 @@ Branch: `free-sample-email-sequence`. Nothing here is deployed or merged.
 
 ## Not connected to
 GetMyCRM, its workers, tokens, existing Bulko campaigns, routines or GetMyWebsite prospecting.
+
+## Branded email template
+Images live at the repository root in `email-assets/`, so after merging they are served from
+https://getmyagency.co.uk/email-assets/. Preview HTML files use the branch's raw.githubusercontent.com URLs.
+To regenerate previews: `node tests/render-previews.mjs && node tests/shot-emails.mjs`.
+The worker sends the HTML design. A plain-text version is generated and saved for each email, but Bulko's
+campaign API accepts only one body, so it does not document sending HTML and plain text together.

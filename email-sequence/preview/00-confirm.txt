@@ -1,6 +1,8 @@
 Subject: Please confirm your free Blueprint samples
 Preview text: One click and I'll send you the three samples.
 
+One quick click to get your samples.
+
 Hi Kieran,
 
 Thanks for asking for the free Blueprint samples. Please confirm your email address and I'll send them over:
@@ -13,3 +15,4 @@ If you didn't ask for this, just ignore this email and you won't hear from me.
 
 --
 You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below.
+Unsubscribe: https://getmyagency-sample-list.example.workers.dev/unsubscribe?s=EXAMPLE&t=EXAMPLE

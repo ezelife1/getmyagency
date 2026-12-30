@@ -123,7 +123,7 @@ async function launchEmail(env, sub, email, kind, idemKey) {
   const id = sub.id;
   const unsub = `${env.PUBLIC_BASE_URL}/unsubscribe?s=${id}&t=${await unsubscribeToken(env, id)}`;
   const vars = { first_name: sub.first_name || "", unsubscribe_url: unsub };
-  const body = fillLinks(renderHtml(email, sequence.footer_note), vars);
+  const body = fillLinks(renderHtml(email, sequence.footer_note, { assetBase: env.EMAIL_ASSET_BASE || undefined }), { ...vars, first_name: escapeHtml(vars.first_name) });
   const payload = {
     name: ("GMA sample " + kind).slice(0, 100),
     subject: personalise(email.subject, vars),

@@ -7,7 +7,8 @@ Timing: confirmation email straight after signup; email 1 straight after the con
 ## Confirmation email (double opt-in)
 
 **Subject:** Please confirm your free Blueprint samples  
-**Preview text:** One click and I'll send you the three samples.
+**Preview text:** One click and I'll send you the three samples.  
+**Headline:** One quick click to get your samples.
 
 Hi {{first_name|there}},
 
@@ -26,7 +27,8 @@ _You're receiving this because you asked for the free Blueprint samples at getmy
 ## Email 1 (day 0)
 
 **Subject:** Your free Blueprint samples  
-**Preview text:** Three pages from inside the £27 Blueprint.
+**Preview text:** Three pages from inside the £27 Blueprint.  
+**Headline:** Your free Blueprint samples.
 
 Hi {{first_name|there}},
 
@@ -52,7 +54,8 @@ _You're receiving this because you asked for the free Blueprint samples at getmy
 ## Email 2 (day 2)
 
 **Subject:** What my hour a day actually covers  
-**Preview text:** 40 demos a day, and the bit that still needs me.
+**Preview text:** 40 demos a day, and the bit that still needs me.  
+**Headline:** 40 website demos a day. About an hour of my time.
 
 Hi {{first_name|there}},
 
@@ -78,7 +81,8 @@ _You're receiving this because you asked for the free Blueprint samples at getmy
 ## Email 3 (day 4)
 
 **Subject:** From September to £729 a month  
-**Preview text:** My own figures from 27 December, before costs.
+**Preview text:** My own figures from 27 December, before costs.  
+**Headline:** From September to December.
 
 Hi {{first_name|there}},
 
@@ -102,7 +106,8 @@ _You're receiving this because you asked for the free Blueprint samples at getmy
 ## Email 4 (day 7)
 
 **Subject:** Two websites, £109 a month  
-**Preview text:** How one monthly agreement covers two customer websites.
+**Preview text:** How one monthly agreement covers two customer websites.  
+**Headline:** Two websites. One £109 agreement.
 
 Hi {{first_name|there}},
 
@@ -126,7 +131,8 @@ _You're receiving this because you asked for the free Blueprint samples at getmy
 ## Email 5 (day 9)
 
 **Subject:** The full Blueprint is £27  
-**Preview text:** A quick recap, and where to go next.
+**Preview text:** A quick recap, and where to go next.  
+**Headline:** The full Blueprint. £27, one-off.
 
 Hi {{first_name|there}},
 

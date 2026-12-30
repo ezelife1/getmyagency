@@ -25,7 +25,28 @@
       "[BUTTON:Yes, send me the samples|{{confirm_url}}]",
       "Once you've confirmed, I'll email you the samples, then four short emails over the next week or so about how I build demos and sell websites to local businesses.",
       "If you didn't ask for this, just ignore this email and you won't hear from me."
-    ]
+    ],
+    "design": {
+      "label": "Confirm your email",
+      "headline": [
+        "One quick click",
+        {
+          "accent": "to get your samples."
+        }
+      ],
+      "blocks": [
+        {
+          "after": 4,
+          "type": "demo",
+          "file": "demo-church-plumbing.jpg",
+          "width": 1040,
+          "height": 685,
+          "alt": "GetMyWebsite demo website for Church Plumbing and Heating",
+          "caption": "Church Plumbing and Heating",
+          "href": "https://getmyagency.co.uk/shop/#inside"
+        }
+      ]
+    }
   },
   "emails": [
     {
@@ -42,7 +63,43 @@
         "Over the next week or so I'll send you four short emails about how that works, what I've learned and what's in the full Blueprint.",
         "If you've got a question, just reply to this email.",
         "Kieran\nGetMyAgency"
-      ]
+      ],
+      "design": {
+        "label": "Email 1 of 5",
+        "headline": [
+          "Your free",
+          {
+            "accent": "Blueprint samples."
+          }
+        ],
+        "blocks": [
+          {
+            "after": 3,
+            "type": "demo",
+            "file": "demo-white-rose-repointing.jpg",
+            "width": 1040,
+            "height": 685,
+            "alt": "GetMyWebsite demo website for White Rose Repointing",
+            "caption": "White Rose Repointing",
+            "href": "https://getmyagency.co.uk/shop/#inside"
+          },
+          {
+            "after": 4,
+            "type": "stats",
+            "title": "How I work",
+            "items": [
+              {
+                "value": "40",
+                "label": "website demos a day"
+              },
+              {
+                "value": "~1 hour",
+                "label": "of my own time"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "step": 2,
@@ -58,7 +115,28 @@
         "[LINK:See the demo checks|https://getmyagency.co.uk/shop/#inside]",
         "Next time: how things went between September and December.",
         "Kieran\nGetMyAgency"
-      ]
+      ],
+      "design": {
+        "label": "Email 2 of 5",
+        "headline": [
+          "40 website demos a day.",
+          {
+            "accent": "About an hour of my time."
+          }
+        ],
+        "blocks": [
+          {
+            "after": 2,
+            "type": "demo",
+            "file": "demo-cm-fencing.jpg",
+            "width": 1040,
+            "height": 685,
+            "alt": "GetMyWebsite demo website for CM Fencing and Landscaping",
+            "caption": "CM Fencing and Landscaping",
+            "href": "https://getmyagency.co.uk/shop/#inside"
+          }
+        ]
+      }
     },
     {
       "step": 3,
@@ -73,7 +151,48 @@
         "The £27 Blueprint walks through this: how I brief the AI, check the result, show the owner a demo and offer a website for £20 or £35 a month.",
         "[BUTTON:See the Blueprint · £27|https://getmyagency.co.uk/shop/#buy]",
         "Kieran\nGetMyAgency"
-      ]
+      ],
+      "design": {
+        "label": "Email 3 of 5",
+        "headline": [
+          "From September",
+          {
+            "accent": "to December."
+          }
+        ],
+        "blocks": [
+          {
+            "after": 1,
+            "type": "stats",
+            "title": "My dashboard on 27 December 2026",
+            "items": [
+              {
+                "value": "£729",
+                "label": "a month, before costs"
+              },
+              {
+                "value": "22",
+                "label": "customer accounts"
+              },
+              {
+                "value": "71",
+                "label": "open leads"
+              }
+            ],
+            "note": "Customer accounts include internal ones."
+          },
+          {
+            "after": 3,
+            "type": "demo",
+            "file": "demo-mb-carpentry.jpg",
+            "width": 1040,
+            "height": 685,
+            "alt": "GetMyWebsite demo website for MB Carpentry Interiors",
+            "caption": "MB Carpentry Interiors",
+            "href": "https://getmyagency.co.uk/shop/"
+          }
+        ]
+      }
     },
     {
       "step": 4,
@@ -88,7 +207,38 @@
         "That's one of the eight parts of the Blueprint. The others cover finding prospects, building a demo from a finished site, showing how enquiries work on a phone, setting up monthly payments, launching on a customer's domain, pricing an upgrade and automating checks and reports.",
         "[LINK:See what's inside the Blueprint|https://getmyagency.co.uk/shop/]",
         "Kieran\nGetMyAgency"
-      ]
+      ],
+      "design": {
+        "label": "Email 4 of 5",
+        "headline": [
+          "Two websites.",
+          {
+            "accent": "One £109 agreement."
+          }
+        ],
+        "blocks": [
+          {
+            "after": 2,
+            "type": "stats",
+            "tone": "yellow",
+            "title": "One monthly agreement for 2 sites",
+            "items": [
+              {
+                "value": "£60",
+                "label": "both websites"
+              },
+              {
+                "value": "£49",
+                "label": "SEO across the pair"
+              },
+              {
+                "value": "£109",
+                "label": "total a month"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "step": 5,
@@ -104,7 +254,36 @@
         "If you want more later, there are optional extras after checkout: the Agency Starter Kit (£47), the Premium Website Template Vault (£97), the Agency Automation System (£147) and a Done For You agency setup (£997).",
         "Thanks for reading. If you've got a question before you decide, just reply and ask.",
         "Kieran\nGetMyAgency"
-      ]
+      ],
+      "design": {
+        "label": "Email 5 of 5",
+        "headline": [
+          "The full Blueprint.",
+          {
+            "accent": "£27, one-off."
+          }
+        ],
+        "blocks": [
+          {
+            "after": 2,
+            "type": "demo",
+            "file": "demo-lcs-driveways.jpg",
+            "width": 1040,
+            "height": 685,
+            "alt": "GetMyWebsite demo website for LCS Driveways and Garden Services",
+            "caption": "LCS Driveways and Garden Services",
+            "href": "https://getmyagency.co.uk/shop/"
+          },
+          {
+            "at": 3,
+            "type": "product",
+            "file": "blueprint-cover.jpg",
+            "width": 1200,
+            "height": 630,
+            "alt": "AI Website Agency Blueprint by GetMyAgency, £27"
+          }
+        ]
+      }
     }
   ],
   "footer_note": "You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below."

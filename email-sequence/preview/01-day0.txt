@@ -1,6 +1,8 @@
 Subject: Your free Blueprint samples
 Preview text: Three pages from inside the £27 Blueprint.
 
+Your free Blueprint samples.
+
 Hi Kieran,
 
 Thanks for confirming. Here are your three free samples from inside the AI Website Agency Blueprint:
@@ -20,3 +22,4 @@ GetMyAgency
 
 --
 You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below.
+Unsubscribe: https://getmyagency-sample-list.example.workers.dev/unsubscribe?s=EXAMPLE&t=EXAMPLE
