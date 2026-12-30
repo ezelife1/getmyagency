@@ -2,6 +2,8 @@
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import worker, { runDue, subscriberId, unsubscribeToken } from "../worker/worker.js";
+import currentSequence from "../worker/sequence.js";
+import { CONSENT_TEXT } from "../worker/worker.js";
 
 const db = new DatabaseSync(":memory:");
 db.exec(fs.readFileSync(new URL("../worker/schema.sql", import.meta.url), "utf8"));
@@ -84,7 +86,9 @@ check("wrong confirm token rejected", r.status === 400);
 // 5. confirm in test mode -> email 1
 env.SEND_MODE = "test";
 r = await worker.fetch(new Request(confirmUrl), env, ctx);
-check("confirm page ok", r.status === 200 && (await r.text()).includes("confirmed"));
+const initialConfirmationHtml = await r.text();
+fs.writeFileSync(new URL("../preview/confirmation-page.html", import.meta.url), initialConfirmationHtml);
+check("confirm page ok", r.status === 200 && initialConfirmationHtml.includes("confirmed") && initialConfirmationHtml.includes("https://getmyagency.co.uk/free/demo-checklist.pdf"));
 check("email 1 launched after confirm", launches().length === 1 && launches()[0].body.name.startsWith("GMA sample email 1"), launches().map(c => c.body.name).join(", "));
 check("email 1 goes only to hello@", launches()[0]?.body.recipients[0].email === "hello@getmyagency.co.uk");
 
@@ -184,6 +188,25 @@ check("rate limit kicks in", limited);
   check("clean-up deletes rate-limit IP hashes after 24 hours",
     db.prepare("SELECT COUNT(*) n FROM events WHERE detail='old-ip-hash'").get().n===0 &&
     db.prepare("SELECT COUNT(*) n FROM events WHERE detail='new-ip-hash'").get().n===1);
+}
+
+// Checklist delivery
+{
+ const pdf = "https://getmyagency.co.uk/free/demo-checklist.pdf";
+ const first = launches().find(c => c.body.name.includes("email 1")).body;
+ check("email 1 contains checklist download button", first.body.includes('href="' + pdf + '"') && first.body.includes("Download the Demo Checklist"));
+ check("checklist PDF exists", fs.existsSync(new URL("../repo/free/demo-checklist.pdf", import.meta.url)) || fs.existsSync(new URL("../../free/demo-checklist.pdf", import.meta.url)));
+ const form = fs.readFileSync(new URL("../site/signup-form.html", import.meta.url), "utf8");
+ check("stored consent matches form wording", form.includes(CONSENT_TEXT) && CONSENT_TEXT.includes("Demo Checklist"));
+ check("confirmation email mentions checklist", currentSequence.confirm.body.join(" ").includes("Demo Checklist"));
+ const again = await worker.fetch(new Request("https://sample.test/confirm?s=" + await subscriberId("hellothird@example.com") + "&t=none"), env, ctx);
+ check("confirmation page for unknown address gives no checklist", !(await again.text()).includes(pdf));
+
+ const id = await subscriberId("hello@getmyagency.co.uk");
+ db.prepare("UPDATE subscribers SET status='confirmed' WHERE id=?").run(id);
+ const conf = await worker.fetch(new Request("https://sample.test/confirm?s=" + id + "&t=already-confirmed"), env, ctx);
+ const html = await conf.text();
+ check("confirmation page shows checklist download", conf.status === 200 && html.includes(pdf));
 }
 
 // payload checks

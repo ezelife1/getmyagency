@@ -21,5 +21,5 @@ Kieran
 GetMyAgency
 
 --
-You're receiving this because you asked for the free Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below.
+You're receiving this because you asked for the free Demo Checklist and Blueprint samples at getmyagency.co.uk/shop. GetMyAgency, UK. Privacy: https://getmyagency.co.uk/privacy/ . Unsubscribe using the link below.
 Unsubscribe: https://getmyagency-sample-list.example.workers.dev/unsubscribe?s=EXAMPLE&t=EXAMPLE

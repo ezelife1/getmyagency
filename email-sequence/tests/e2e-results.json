@@ -171,6 +171,36 @@
       "info": ""
     },
     {
+      "name": "email 1 contains checklist download button",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "checklist PDF exists",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "stored consent matches form wording",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "confirmation email mentions checklist",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "confirmation page for unknown address gives no checklist",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "confirmation page shows checklist download",
+      "pass": true,
+      "info": ""
+    },
+    {
       "name": "all emails come from Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>",
       "pass": true,
       "info": ""
