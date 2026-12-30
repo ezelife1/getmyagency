@@ -1,4 +1,4 @@
-# GetMyAgency free-sample list + 5-email sequence (DRAFT, NOT LIVE)
+# GetMyAgency free-sample list + 5-email sequence (TEST MODE, NOT LIVE)
 
 Branch: `free-sample-email-sequence`. Nothing here is deployed or merged.
 

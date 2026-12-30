@@ -1,6 +1,6 @@
 /* GetMyAgency free-sample signup (draft). Set ENDPOINT to the deployed worker URL before going live. */
 (function () {
-  var ENDPOINT = window.GMA_SIGNUP_ENDPOINT || "https://getmyagency-sample-list.example.workers.dev/subscribe";
+  var ENDPOINT = window.GMA_SIGNUP_ENDPOINT || "https://getmyagency-sample-list.ezelife1.workers.dev/subscribe";
   var form = document.getElementById("gma-signup");
   if (!form) return;
   var status = form.querySelector(".gma-status");

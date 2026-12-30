@@ -1,19 +1,21 @@
-# Separate worker for the GetMyAgency free-sample list. NOT deployed.
+# Separate worker for the GetMyAgency free-sample list. Deployed in test mode.
 # Do not reuse any getmycrm worker name, database or secret.
 name = "getmyagency-sample-list"
 main = "worker.js"
+account_id = "39516b8b6509ce93e25da0497ae6d7f2"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-SEND_MODE = "off"                 # off | test | live
+SEND_MODE = "test"                 # off | test | live
+DEBUG_RETURN_CONFIRM_URL = "false"
 TEST_RECIPIENTS = "hello@getmyagency.co.uk"
 SEQUENCE_ENABLED = "true"
-PUBLIC_BASE_URL = "https://getmyagency-sample-list.example.workers.dev"
+PUBLIC_BASE_URL = "https://getmyagency-sample-list.ezelife1.workers.dev"
 ALLOWED_ORIGINS = "https://getmyagency.co.uk,https://www.getmyagency.co.uk"
-# Images default to https://getmyagency.co.uk/email-assets/ (available after merging).
-# For a test before merging, set:
-# EMAIL_ASSET_BASE = "https://raw.githubusercontent.com/ezelife1/getmyagency/free-sample-email-sequence/email-assets/"
+# Before merging, images load from the branch.
+# After merging, change to https://getmyagency.co.uk/email-assets/.
+EMAIL_ASSET_BASE = "https://raw.githubusercontent.com/ezelife1/getmyagency/free-sample-email-sequence/email-assets/"
 # Sender: defined in emails/sequence.json (bundled as sequence.js).
 # From: Kieran from GetMyAgency <hello@outreach.getmywebsite.uk>
 # Reply-To: hello@getmyagency.co.uk
@@ -24,7 +26,7 @@ crons = ["*/15 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "getmyagency-sample-list"
-database_id = "REPLACE_AFTER_CREATE"
+database_id = "3d7b8a53-4cdb-4ad5-9d96-fc29b9ee60b0"
 
 # Secrets (set with `wrangler secret put`, never commit):
 #   BULKO_API_KEY          Bulko key used only by this worker

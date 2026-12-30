@@ -85,7 +85,7 @@ el('next').onclick=()=>move(1);el('prev').onclick=()=>move(-1);
 function update(){let a=+el('basic').value,b=+el('pro').value,total=a*20+b*35;const cash=n=>'£'+n.toLocaleString('en-GB'),sites=n=>n+' site'+(n===1?'':'s');el('bn').textContent=sites(a);el('pn').textContent=sites(b);el('qty').textContent=sites(a+b)+' across both plans';el('monthly').textContent=cash(total);el('annual').textContent=cash(total*12)+' over 12 months';el('mix').style.width=(total?a*2000/total:0)+'%';el('mix').parentElement.style.opacity=total?1:0}document.querySelectorAll('input').forEach(x=>x.oninput=update);update();const picks=document.querySelectorAll('.picker button');picks.forEach((b,i)=>b.onclick=()=>{picks.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.sheet').forEach((x,n)=>x.hidden=i!==n)})})();</script><script>function contacts(){document.querySelector('.float').hidden=document.querySelector('.hero').getBoundingClientRect().bottom>document.querySelector('header').getBoundingClientRect().bottom}
 for(let event of ['scroll','resize','load','pageshow'])addEventListener(event,contacts);contacts();document.fonts.ready.then(contacts)</script><script>/* GetMyAgency free-sample signup (draft). Set ENDPOINT to the deployed worker URL before going live. */
 (function () {
-  var ENDPOINT = window.GMA_SIGNUP_ENDPOINT || "https://getmyagency-sample-list.example.workers.dev/subscribe";
+  var ENDPOINT = window.GMA_SIGNUP_ENDPOINT || "https://getmyagency-sample-list.ezelife1.workers.dev/subscribe";
   var form = document.getElementById("gma-signup");
   if (!form) return;
   var status = form.querySelector(".gma-status");
