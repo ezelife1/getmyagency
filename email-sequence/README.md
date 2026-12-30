@@ -37,3 +37,6 @@ https://getmyagency.co.uk/email-assets/. Preview HTML files use the branch's raw
 To regenerate previews: `node tests/render-previews.mjs && node tests/shot-emails.mjs`.
 The worker sends the HTML design. A plain-text version is generated and saved for each email, but Bulko's
 campaign API accepts only one body, so it does not document sending HTML and plain text together.
+
+## Data clean-up
+The worker's 15-minute cron deletes unconfirmed signups 30 days after the latest signup attempt, plus their send and event records, and deletes rate-limit IP hashes older than 24 hours.

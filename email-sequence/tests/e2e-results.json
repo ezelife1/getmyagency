@@ -146,6 +146,31 @@
       "info": ""
     },
     {
+      "name": "clean-up deletes unconfirmed signups older than 30 days",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up deletes related records of expired signups",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up keeps recent and renewed pending signups",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up keeps confirmed and unsubscribed records",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "clean-up deletes rate-limit IP hashes after 24 hours",
+      "pass": true,
+      "info": ""
+    },
+    {
       "name": "from address is hello@getmyagency.co.uk",
       "pass": true,
       "info": ""
@@ -198,6 +223,20 @@
       "campaign_id": 90006,
       "status": "pending",
       "http_status": 202
+    },
+    {
+      "email": "newpending@example.com",
+      "kind": "confirm",
+      "campaign_id": null,
+      "status": null,
+      "http_status": null
+    },
+    {
+      "email": "oldconfirmed@example.com",
+      "kind": "confirm",
+      "campaign_id": null,
+      "status": null,
+      "http_status": null
     }
   ]
 }

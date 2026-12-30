@@ -153,6 +153,39 @@ let limited = false;
 for (let i = 0; i < 12; i++) { const rr = await post({ email: `rl${i}@example.com`, consent: true }); if (rr.status === 429) limited = true; }
 check("rate limit kicks in", limited);
 
+// 14. scheduled clean-up
+{
+  const base = clock;
+  const insert = (id, status, consent, sent) => db.prepare("INSERT INTO subscribers (id,email,status,consent_text,consent_at,confirm_sent_at,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)")
+    .run(id, id + "@example.com", status, "test", consent, sent, consent, sent);
+  insert("oldpending", "pending", base - 31*86400, base - 31*86400);
+  insert("newpending", "pending", base - 29*86400, base - 29*86400);
+  insert("retrypending", "pending", base - 40*86400, base - 2*86400);
+  insert("oldconfirmed", "confirmed", base - 40*86400, base - 40*86400);
+  insert("oldunsub", "unsubscribed", base - 40*86400, base - 40*86400);
+  for (const id of ["oldpending","newpending","oldconfirmed"]) {
+    db.prepare("INSERT INTO sends (subscriber_id,kind,created_at) VALUES (?, 'confirm', ?)").run(id, base);
+    db.prepare("INSERT INTO events (subscriber_id,event,created_at) VALUES (?, 'signup_pending', ?)").run(id, base);
+  }
+  db.prepare("INSERT INTO events (subscriber_id,event,detail,created_at) VALUES (NULL,'signup_attempt','old-ip-hash',?)").run(base - 2*86400);
+  db.prepare("INSERT INTO events (subscriber_id,event,detail,created_at) VALUES (NULL,'signup_attempt','new-ip-hash',?)").run(base);
+  db.prepare("UPDATE subscribers SET next_send_at=NULL").run();
+  const waits=[];
+  await worker.scheduled({}, env, {waitUntil:p=>waits.push(p)});
+  await Promise.all(waits);
+  const exists=id=>!!db.prepare("SELECT 1 FROM subscribers WHERE id=?").get(id);
+  check("clean-up deletes unconfirmed signups older than 30 days", !exists("oldpending"));
+  check("clean-up deletes related records of expired signups",
+    db.prepare("SELECT COUNT(*) n FROM sends WHERE subscriber_id='oldpending'").get().n===0 &&
+    db.prepare("SELECT COUNT(*) n FROM events WHERE subscriber_id='oldpending'").get().n===0);
+  check("clean-up keeps recent and renewed pending signups", exists("newpending") && exists("retrypending"));
+  check("clean-up keeps confirmed and unsubscribed records", exists("oldconfirmed") && exists("oldunsub") &&
+    db.prepare("SELECT COUNT(*) n FROM sends WHERE subscriber_id='oldconfirmed'").get().n===1);
+  check("clean-up deletes rate-limit IP hashes after 24 hours",
+    db.prepare("SELECT COUNT(*) n FROM events WHERE detail='old-ip-hash'").get().n===0 &&
+    db.prepare("SELECT COUNT(*) n FROM events WHERE detail='new-ip-hash'").get().n===1);
+}
+
 // payload checks
 const sample = launches().find(c => c.body.name.includes("email 1")).body;
 fs.writeFileSync(new URL("../preview/sent-email-1-payload.json", import.meta.url), JSON.stringify({ ...sample, recipients: sample.recipients }, null, 2));

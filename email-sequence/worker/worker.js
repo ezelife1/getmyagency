@@ -291,6 +291,19 @@ export async function runDue(env, onlyId = null) {
   return summary;
 }
 
+// Delete unconfirmed signups 30 days after their latest signup attempt,
+// together with their related send and event records. Rate-limit IP hashes are kept for 1 day.
+export async function cleanupExpired(env) {
+  const t = now();
+  const cutoff = t - 30 * DAY;
+  const stale = "SELECT id FROM subscribers WHERE status = 'pending' AND COALESCE(confirm_sent_at, updated_at, created_at) < ?";
+  await env.DB.prepare("DELETE FROM sends WHERE subscriber_id IN (" + stale + ")").bind(cutoff).run();
+  await env.DB.prepare("DELETE FROM events WHERE subscriber_id IN (" + stale + ")").bind(cutoff).run();
+  const res = await env.DB.prepare("DELETE FROM subscribers WHERE status = 'pending' AND COALESCE(confirm_sent_at, updated_at, created_at) < ?").bind(cutoff).run();
+  await env.DB.prepare("DELETE FROM events WHERE event = 'signup_attempt' AND created_at < ?").bind(t - DAY).run();
+  return { deletedPending: res?.meta?.changes ?? res?.changes ?? 0 };
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -303,6 +316,10 @@ export default {
     return json({ ok: false, error: "not_found" }, 404);
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(runDue(env).then(s => console.log("runDue", JSON.stringify(s))));
+    const cleanup = cleanupExpired(env)
+      .then(s => console.log("cleanupExpired", JSON.stringify(s)))
+      .catch(e => console.error("cleanupExpired failed", String(e)));
+    const sending = runDue(env).then(s => console.log("runDue", JSON.stringify(s)));
+    ctx.waitUntil(Promise.all([cleanup, sending]));
   },
 };
