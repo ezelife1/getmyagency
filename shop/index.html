@@ -33,6 +33,18 @@ header nav .brand img{width:74px;transform:translateY(12px);border-radius:50%;ba
 .gma-signup .gma-privacy a{color:#ffda17}
 .gma-signup .gma-status{font-size:14px;margin:10px 0 0;background:none;padding:0;color:#ffda17;letter-spacing:normal}
 .gma-signup .gma-status:empty{display:none}
+#gma-signup .gma-error{font-size:18px;font-weight:700;line-height:1.4;margin:12px 0 0;padding:12px 14px;background:#ffdada;color:#8c1010;border:2px solid #e5484d;border-radius:8px;scroll-margin-top:100px;scroll-margin-bottom:100px;overflow-wrap:anywhere}
+#gma-signup .gma-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#gma-signup[aria-busy=true] button[type=submit]{opacity:.9;cursor:wait}
+#gma-signup.gma-submitted{padding:28px 22px;background:#ffda17;color:#0d0e10;border-top-color:#f7f5ef;scroll-margin-top:90px;scroll-margin-bottom:90px}
+#gma-signup .gma-success{outline:none;text-align:left}
+#gma-signup .gma-success:focus-visible{outline:none}
+#gma-signup .gma-success-check{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#0d0e10;color:#ffda17;font-size:27px;font-weight:700;margin:0 0 16px}
+#gma-signup .gma-success h3{font-size:clamp(30px,8vw,38px);line-height:1.05;letter-spacing:-.04em;font-weight:700;color:#0d0e10;margin:0 0 14px}
+#gma-signup .gma-success p{font-size:19px;line-height:1.4;color:#0d0e10;margin:0 0 22px;letter-spacing:normal}
+#gma-signup .gma-success a.gma-download{display:block;width:100%;box-sizing:border-box;text-align:center;background:#0d0e10;color:#f7f5ef;text-decoration:none;font-size:18px;font-weight:700;line-height:1.3;padding:16px 14px;border-radius:8px}
+#gma-signup .gma-success a.gma-download:hover{background:#262626}
+#gma-signup .gma-success a.gma-download:focus-visible{outline:3px solid #0d0e10;outline-offset:3px;box-shadow:0 0 0 3px #f7f5ef}
 .gma-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:520px){.gma-signup-fields{grid-template-columns:1fr}}
 </style></head><body id="top"><div id="landing">
@@ -83,20 +95,61 @@ const el=id=>document.getElementById(id),gallery=el('screen');let current=0;
 function move(d){if(d===1)gallery.prepend(gallery.lastElementChild);else gallery.append(gallery.firstElementChild);current=(current+d+3)%3;el('count').textContent='0'+(current+1)+' / 03';el('project').textContent=['Coast to Coast','BCE Brickwork','Green’s Landscaping'][current]}
 el('next').onclick=()=>move(1);el('prev').onclick=()=>move(-1);
 function update(){let a=+el('basic').value,b=+el('pro').value,total=a*20+b*35;const cash=n=>'£'+n.toLocaleString('en-GB'),sites=n=>n+' site'+(n===1?'':'s');el('bn').textContent=sites(a);el('pn').textContent=sites(b);el('qty').textContent=sites(a+b)+' across both plans';el('monthly').textContent=cash(total);el('annual').textContent=cash(total*12)+' over 12 months';el('mix').style.width=(total?a*2000/total:0)+'%';el('mix').parentElement.style.opacity=total?1:0}document.querySelectorAll('input').forEach(x=>x.oninput=update);update();const picks=document.querySelectorAll('.picker button');picks.forEach((b,i)=>b.onclick=()=>{picks.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.sheet').forEach((x,n)=>x.hidden=i!==n)})})();</script><script>function contacts(){document.querySelector('.float').hidden=document.querySelector('.hero').getBoundingClientRect().bottom>document.querySelector('header').getBoundingClientRect().bottom}
-for(let event of ['scroll','resize','load','pageshow'])addEventListener(event,contacts);contacts();document.fonts.ready.then(contacts)</script><script>/* GetMyAgency free-sample signup (draft). Set ENDPOINT to the deployed worker URL before going live. */
+for(let event of ['scroll','resize','load','pageshow'])addEventListener(event,contacts);contacts();document.fonts.ready.then(contacts)</script><script>/* GetMyAgency free-sample signup */
 (function () {
   var ENDPOINT = window.GMA_SIGNUP_ENDPOINT || "https://getmyagency-sample-list.ezelife1.workers.dev/subscribe";
   var form = document.getElementById("gma-signup");
   if (!form) return;
   var status = form.querySelector(".gma-status");
   var button = form.querySelector("button[type=submit]");
+  var buttonHTML = button.innerHTML;
+  var sending = false;
+  var completed = false;
+  button.insertAdjacentElement("afterend", status);
+
+  function showError(message) {
+    status.className = "gma-status gma-error";
+    status.textContent = message;
+    status.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function restoreButton() {
+    sending = false;
+    button.disabled = false;
+    button.innerHTML = buttonHTML;
+    form.removeAttribute("aria-busy");
+  }
+  function showSuccess() {
+    completed = true;
+    sending = false;
+    form.removeAttribute("aria-busy");
+    var panel = document.createElement("div");
+    panel.className = "gma-success";
+    panel.id = "gma-signup-success";
+    panel.setAttribute("tabindex", "-1");
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-labelledby", "gma-success-title");
+    panel.innerHTML = '<div class="gma-success-check" aria-hidden="true">&#10003;</div>' +
+      '<h3 id="gma-success-title">You\'re in, check your inbox</h3>' +
+      '<p>Your Demo Checklist is on its way (check spam too)</p>' +
+      '<a class="gma-download" href="https://getmyagency.co.uk/free/demo-checklist.pdf">Download the checklist now &rarr;</a>';
+    form.classList.add("gma-submitted");
+    form.replaceChildren(panel);
+    panel.focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (sending || completed) return;
     var email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; form.email.focus(); return; }
-    if (!form.consent.checked) { status.textContent = "Please tick the box so I know you're happy to receive the emails."; form.consent.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showError("Please enter a valid email address."); form.email.focus({ preventScroll: true }); return; }
+    if (!form.consent.checked) { showError("Please tick the box so I know you're happy to receive the emails."); form.consent.focus({ preventScroll: true }); return; }
+    sending = true;
     button.disabled = true;
-    status.textContent = "Sending…";
+    button.textContent = "Sending\u2026";
+    form.setAttribute("aria-busy", "true");
+    status.className = "gma-status gma-sr";
+    status.textContent = "Sending\u2026";
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -104,15 +157,14 @@ for(let event of ['scroll','resize','load','pageshow'])addEventListener(event,co
     }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (res.ok && res.d.ok) {
-          form.querySelectorAll("input,button").forEach(function (el) { el.disabled = true; });
-          status.textContent = "Done! Your Demo Checklist is on its way, check your inbox (and spam).";
+          showSuccess();
         } else {
-          button.disabled = false;
-          status.textContent = res.d && res.d.error === "too_many_requests" ? "Too many tries. Please try again in a little while." : "Sorry, that didn't work. Please try again, or email hello@getmyagency.co.uk.";
+          restoreButton();
+          showError(res.d && res.d.error === "too_many_requests" ? "Too many tries. Please try again in a little while." : "Sorry, that didn't work. Please try again, or email hello@getmyagency.co.uk.");
         }
       }).catch(function () {
-        button.disabled = false;
-        status.textContent = "Sorry, that didn't work. Please try again, or email hello@getmyagency.co.uk.";
+        restoreButton();
+        showError("Sorry, that didn't work. Please try again, or email hello@getmyagency.co.uk.");
       });
   });
 })();
